@@ -1,0 +1,8 @@
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.refactoragent.ExtractMethod
+displayName: Extract Method
+recipeList:
+  - org.openrewrite.java.ExtractMethod:
+      methodPattern: "{{method_pattern}}"
+      extractedMethodName: "{{extracted_method_name}}"

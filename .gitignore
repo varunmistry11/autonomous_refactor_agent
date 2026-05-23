@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Test fixtures (contain generated Java build artifacts and nested git repos)
+tests/fixtures/
+
+# Agent approval records
+.refactor-agent/
+
+# Environment
+.env
+
+# IDE
+.idea/
+.vscode/
+
+# Ruff / pytest cache
+.ruff_cache/
+.pytest_cache/

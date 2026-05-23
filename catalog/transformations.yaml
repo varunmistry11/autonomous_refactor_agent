@@ -1,0 +1,33 @@
+transformations:
+  - name: ExtractMethod
+    applicable_smells: [LongMethod, DuplicateCode]
+    risk_base: LOW
+    preconditions:
+      - cohesive_block_exists
+      - single_entry_single_exit
+    implementation:
+      java: OpenRewriteExtractMethod
+    llm_assisted: false
+    stepwise: false
+
+  - name: MoveMethod
+    applicable_smells: [FeatureEnvy]
+    risk_base: MEDIUM
+    preconditions:
+      - target_class_identified
+      - no_circular_dependency
+    implementation:
+      java: OpenRewriteMoveMethod
+    llm_assisted: true
+    stepwise: false
+
+  - name: ExtractClass
+    applicable_smells: [GodClass, DivergentChange]
+    risk_base: HIGH
+    preconditions:
+      - responsibility_clusters_identified
+      - min_cluster_size: 3
+    implementation:
+      java: LLMGuidedExtractClass
+    llm_assisted: true
+    stepwise: true
